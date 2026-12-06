@@ -189,6 +189,11 @@ body {
   gap: 8px;
 }
 
+.sns-links svg {
+  width: 25px;
+  height: 25px;
+}
+
 .sns-links a {
   display: inline-flex;
   align-items: center;
@@ -198,7 +203,7 @@ body {
   border-radius: 50%;
   color: #fff;
   background: rgba(37, 37, 37, 0.75);
-  border: 1px solid rgba(255, 255, 255, 0.25);
+  border: 2px solid rgba(255, 255, 255, 0.25);
   text-decoration: none;
   transition: background 0.2s, transform 0.2s;
 }
@@ -223,8 +228,8 @@ body {
   }
 
   .sns-links svg {
-    width: 18px;
-    height: 18px;
+    width: 25px;
+    height: 25px;
   }
 
   /* ページ本文の文字サイズと余白を調整 */
