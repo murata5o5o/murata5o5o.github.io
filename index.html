@@ -54,7 +54,7 @@
               throw new Error("取得に失敗しました");
             }
 
-            const items = data.items.slice(0, 5);
+            const items = data.items.slice(0, 10);
             let html = "";
 
             for (let i = 0; i < items.length; i++) {
@@ -66,10 +66,10 @@
                   String(date.getMonth() + 1).padStart(2, "0") + "." +
                   String(date.getDate()).padStart(2, "0");
 
-              html += '<article class="novel-work">';
-              html += '<p class="note-date">' + escapeHtml(formattedDate) + "</p>";
-              html += '<h3><a href="' + escapeHtml(item.link) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(item.title) + "</a></h3>";
-              html += "</article>";
+              html += '<div class="note-frame-item">';
+              html += '<span class="note-date">' + escapeHtml(formattedDate) + "</span> ";
+              html += '<a href="' + escapeHtml(item.link) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(item.title) + "</a>";
+              html += "</div>";
             }
 
             container.innerHTML = html || "<p>記事がありません。</p>";
@@ -79,10 +79,10 @@
 
           function escapeHtml(str) {
             return String(str || "")
-              .replace(/&/g, "&")
-              .replace(/</g, "<")
-              .replace(/>/g, ">")
-              .replace(/"/g, "\x22");
+              .replace(/&/g, "\x26amp;")
+              .replace(/</g, "\x26lt;")
+              .replace(/>/g, "\x26gt;")
+              .replace(/"/g, "\x26quot;");
           }
         })();
       </script>

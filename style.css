@@ -138,3 +138,39 @@ body {
 .link-box a:hover {
   text-decoration: underline;
 }
+
+#note-list {
+  height: 100px;
+  overflow-y: auto;
+  padding: 10px 14px;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-left: 3px solid #777;
+  line-height: 1.6;
+}
+
+.note-frame-item {
+  padding: 4px 0;
+  border-bottom: 1px dashed #eee;
+  font-size: 14px;
+}
+
+.note-frame-item:last-child {
+  border-bottom: none;
+}
+
+.note-date {
+  font-size: 12px;
+  color: #666;
+  margin-right: 6px;
+}
+
+.note-frame-item a {
+  color: #292929;
+  text-decoration: none;
+}
+
+.note-frame-item a:hover {
+  color: #009688;
+  text-decoration: underline;
+}
