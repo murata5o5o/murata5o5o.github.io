@@ -1,183 +1,87 @@
-<style>
-html, body {
-    margin: 0;
-    padding: 0;
-    min-height: 0;
-}
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8">
+    <title>獅堂平の公式サイト</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <div class="novelist">
+      <header class="novel-header">
+        <h1>獅堂平の公式サイト</h1>
+        <p>OFFICIAL WEBSITE</p>
+        <nav>
+          <ul class="nav-list">
+            <li><a href="index.html">ホーム</a></li>
+            <li><a href="news.html">ニュース</a></li>
+            <li><a href="links.html">リンク</a></li>
+            <li><a href="contact.html">お問い合わせ</a></li>
+          </ul>
+        </nav>
+      </header>
 
-body {
-    overflow-x: hidden;
-}
+      <section class="novel-section active" id="links">
+        <h2>LINKS</h2>
 
-.novelist {
-  font-family: "Noto Serif JP", serif;
-  color: #292929;
-  background: #f8f7f3;
-  line-height: 2;
-  width: 100%;
-  margin: 0;
-  padding: 0;
-}
+        <p>作品は下記のWeb小説サイトで公開しています。</p>
 
-.novelist * {
-  box-sizing: border-box;
-}
+        <a href="https://kakuyomu.jp/users/murata55"
+           target="_blank"
+           rel="noopener noreferrer"
+           style="
+           display:inline-flex;
+           align-items:center;
+           gap:12px;
+           padding:12px 24px;
+           background:#ffffff;
+           border:2px solid #009688;
+           border-radius:10px;
+           text-decoration:none;
+           color:#333333;
+           font-family:sans-serif;
+           font-size:17px;
+           font-weight:bold;
+           box-shadow:0 3px 8px rgba(0,0,0,0.12);
+           ">
+           <img
+             src="https://cdn-ak2.f.st-hatena.com/images/fotolife/k/kadokawa-toko/20010318/20010318055610.jpg"
+             alt="カクヨム"
+             style="width:120px;height:auto;">
+           <span>獅堂平のページへ →</span>
+        </a>
 
-.novel-header {
-  text-align: center;
-  padding: 30px 20px;
-  background: #252525;
-  color: #fff;
-}
+        <p>コラムとかブログ的な内容を書いています。</p>
 
-.novel-header h1 {
-  font-size: 32px;
-  letter-spacing: 6px;
-  font-weight: normal;
-  margin: 0;
-}
+        <a href="https://note.com/shidou55"
+           target="_blank"
+           rel="noopener noreferrer"
+           style="
+           display:inline-flex;
+           align-items:center;
+           gap:12px;
+           padding:12px 24px;
+           background:#ffffff;
+           border:2px solid #009688;
+           border-radius:10px;
+           text-decoration:none;
+           color:#333333;
+           font-family:sans-serif;
+           font-size:17px;
+           font-weight:bold;
+           box-shadow:0 3px 8px rgba(0,0,0,0.12);
+           ">
+           <img
+             src="https://note.com/favicon.ico"
+             alt="note"
+             style="width:28px;height:28px;">
+           <span>獅堂平のnoteへ →</span>
+        </a>
 
-.novel-header p {
-  font-size: 11px;
-  letter-spacing: 3px;
-  color: #ccc;
-  margin: 8px 0 0;
-}
+      </section>
 
-.novel-nav {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 25px;
-  padding: 18px 10px;
-  border-bottom: 1px solid #ddd;
-}
+      <footer class="novel-footer">
+        © 2026 獅堂平 All Rights Reserved.
+      </footer>
 
-.novel-nav a {
-  color: #333;
-  text-decoration: none;
-  font-size: 13px;
-  letter-spacing: 2px;
-}
-
-.novel-section {
-  max-width: 850px;
-  margin: auto;
-  padding: 35px 25px;
-}
-
-.novel-section h2 {
-  font-size: 25px;
-  font-weight: normal;
-  letter-spacing: 5px;
-  border-bottom: 1px solid #aaa;
-  padding-bottom: 15px;
-  margin-bottom: 30px;
-}
-
-.novel-work {
-  padding: 20px;
-  margin-bottom: 15px;
-  background: #fff;
-  border-left: 3px solid #777;
-}
-
-.novel-work h3 {
-  font-size: 19px;
-  font-weight: normal;
-}
-
-.novel-footer {
-  text-align: center;
-  padding: 35px;
-  background: #252525;
-  color: #ccc;
-  font-size: 12px;
-}
-
-.link-box {
-    margin-top:20px;
-    padding:15px;
-    border-left:5px solid #009688;
-    background:#f5fafa;
-    border-radius:8px;
-    font-family:sans-serif;
-}
-
-.novel-nav a.active {
-  color: #009688;
-  border-bottom: 2px solid #009688;
-  padding-bottom: 5px;
-}
-</style>
-
-<div class="novelist">
-  <header class="novel-header">
-    <h1>獅堂平の公式サイト</h1>
-    <p>OFFICIAL WEBSITE</p>
-  </header>
-
-  <section class="novel-section active" id="links">
-    <h2>LINKS</h2>
-
-    <p>作品は下記のWeb小説サイトで公開しています。</p>
-
-    <a href="https://kakuyomu.jp/users/murata55"
-       target="_blank"
-       rel="noopener noreferrer"
-       style="
-       display:inline-flex;
-       align-items:center;
-       gap:12px;
-       padding:12px 24px;
-       background:#ffffff;
-       border:2px solid #009688;
-       border-radius:10px;
-       text-decoration:none;
-       color:#333333;
-       font-family:sans-serif;
-       font-size:17px;
-       font-weight:bold;
-       box-shadow:0 3px 8px rgba(0,0,0,0.12);
-       ">
-       <img
-         src="https://cdn-ak2.f.st-hatena.com/images/fotolife/k/kadokawa-toko/20010318/20010318055610.jpg"
-         alt="カクヨム"
-         style="width:120px;height:auto;">
-       <span>獅堂平のページへ →</span>
-    </a>
-
-    <p>コラムとかブログ的な内容を書いています。</p>
-
-    <a href="https://note.com/shidou55"
-       target="_blank"
-       rel="noopener noreferrer"
-       style="
-       display:inline-flex;
-       align-items:center;
-       gap:12px;
-       padding:12px 24px;
-       background:#ffffff;
-       border:2px solid #009688;
-       border-radius:10px;
-       text-decoration:none;
-       color:#333333;
-       font-family:sans-serif;
-       font-size:17px;
-       font-weight:bold;
-       box-shadow:0 3px 8px rgba(0,0,0,0.12);
-       ">
-       <img
-         src="https://note.com/favicon.ico"
-         alt="note"
-         style="width:28px;height:28px;">
-       <span>獅堂平のnoteへ →</span>
-    </a>
-
-  </section>
-
-  <footer class="novel-footer">
-    © 2026 獅堂平 All Rights Reserved.
-  </footer>
-
-</div>
+    </div>
+  </body>
+</html>
