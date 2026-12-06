@@ -202,3 +202,43 @@ body {
   background: #009688;
   transform: translateY(-1px);
 }
+
+/* スマホ表示（画面幅 600px 以下）用の調整 */
+@media (max-width: 600px) {
+  /* SNSアイコンを少し大きめにしてタップしやすく */
+  .sns-links {
+    top: 10px;
+    right: 10px;
+    gap: 10px;
+  }
+
+  .sns-links a {
+    width: 34px;
+    height: 34px;
+  }
+
+  .sns-links svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  /* ページ本文の文字サイズと余白を調整 */
+  .novelist {
+    font-size: 15px;
+    line-height: 1.85;
+  }
+
+  .novel-header h1 {
+    font-size: 24px;
+    letter-spacing: 3px;
+  }
+
+  .novel-section {
+    padding: 24px 16px;
+  }
+
+  .novel-section h2 {
+    font-size: 20px;
+    letter-spacing: 3px;
+  }
+}
