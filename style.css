@@ -108,20 +108,3 @@ body {
   border-bottom: 2px solid #009688;
   padding-bottom: 5px;
 }
-
-.nav-list {
-  display: flex;
-  gap: 20px;
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.nav-list a {
-  text-decoration: none;
-  color: #333;
-}
-
-.nav-list a:hover {
-  text-decoration: underline;
-}
