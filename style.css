@@ -74,6 +74,11 @@ body {
   margin-bottom: 30px;
 }
 
+.novel-section p {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
 .novel-work {
   padding: 20px;
   margin-bottom: 15px;
