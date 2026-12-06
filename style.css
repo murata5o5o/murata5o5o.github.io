@@ -223,6 +223,24 @@ body {
   text-decoration: underline;
 }
 
+.form-embed {
+  width: 100%;
+  margin-top: 20px;
+}
+
+.form-embed iframe {
+  width: 100%;
+  min-height: 950px;
+  border: 1px solid #ddd;
+  background: #fff;
+}
+
+@media (max-width: 600px) {
+  .form-embed iframe {
+    min-height: 880px;
+  }
+}
+
 /* スマホ表示（画面幅 600px 以下）用の調整 */
 @media (max-width: 600px) {
   /* SNSアイコンを少し大きめにしてタップしやすく */
