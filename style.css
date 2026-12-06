@@ -174,3 +174,31 @@ body {
   color: #009688;
   text-decoration: underline;
 }
+
+.sns-links {
+  position: fixed;
+  top: 12px;
+  right: 14px;
+  z-index: 100;
+  display: flex;
+  gap: 8px;
+}
+
+.sns-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  color: #fff;
+  background: rgba(37, 37, 37, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  text-decoration: none;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.sns-links a:hover {
+  background: #009688;
+  transform: translateY(-1px);
+}
