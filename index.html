@@ -41,9 +41,9 @@
       </section>
 
       <script>
-        (async () => {
+        (async function () {
           const rssUrl = encodeURIComponent("https://note.com/shidou55/rss");
-          const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${rssUrl}`;
+          const apiUrl = "https://api.rss2json.com/v1/api.json?rss_url=" + rssUrl;
           const container = document.getElementById("note-list");
 
           try {
@@ -54,31 +54,35 @@
               throw new Error("取得に失敗しました");
             }
 
-            // 最新5件を表示
             const items = data.items.slice(0, 5);
-            container.innerHTML = items.map(item => {
-              const date = new Date(item.pubDate.replace(" ", "T"));
-              const formattedDate = isNaN(date.getTime())
-                ? item.pubDate
-                : `${date.getFullYear()}.${String(date.getMonth() + 1).padStart(2, "0")}.${String(date.getDate()).padStart(2, "0")}`;
+            let html = "";
 
-              return `
-                <article class="novel-work">
-                  <p class="note-date">${formattedDate}</p>
-                  <h3><a href="${item.link}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.title)}</a></h3>
-                </article>
-              `;
-            }).join("");
+            for (let i = 0; i < items.length; i++) {
+              const item = items[i];
+              const date = new Date(String(item.pubDate || "").replace(" ", "T"));
+              const formattedDate = isNaN(date.getTime())
+                ? String(item.pubDate || "")
+                : date.getFullYear() + "." +
+                  String(date.getMonth() + 1).padStart(2, "0") + "." +
+                  String(date.getDate()).padStart(2, "0");
+
+              html += '<article class="novel-work">';
+              html += '<p class="note-date">' + escapeHtml(formattedDate) + "</p>";
+              html += '<h3><a href="' + escapeHtml(item.link) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(item.title) + "</a></h3>";
+              html += "</article>";
+            }
+
+            container.innerHTML = html || "<p>記事がありません。</p>";
           } catch (err) {
-            container.innerHTML = `<p>記事を読み込めませんでした。<a href="https://note.com/shidou55" target="_blank" rel="noopener noreferrer">noteページ</a>からご覧ください。</p>`;
+            container.innerHTML = '<p>記事を読み込めませんでした。<a href="https://note.com/shidou55" target="_blank" rel="noopener noreferrer">noteページ</a>からご覧ください。</p>';
           }
 
           function escapeHtml(str) {
-            return String(str)
+            return String(str || "")
               .replace(/&/g, "&")
               .replace(/</g, "<")
               .replace(/>/g, ">")
-              .replace(/"/g, """);
+              .replace(/"/g, "\x22");
           }
         })();
       </script>
