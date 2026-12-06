@@ -53,7 +53,7 @@ body {
 }
 
 .novel-nav a {
-  color: #c0c0c0;
+  color: #333;
   text-decoration: none;
   font-size: 13px;
   letter-spacing: 2px;
@@ -211,6 +211,16 @@ body {
 .sns-links a:hover {
   background: #009688;
   transform: translateY(-1px);
+}
+
+.novel-work a {
+  color: #009688;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.novel-work a:hover {
+  text-decoration: underline;
 }
 
 /* スマホ表示（画面幅 600px 以下）用の調整 */
