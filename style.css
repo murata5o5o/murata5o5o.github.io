@@ -108,3 +108,23 @@ body {
   border-bottom: 2px solid #009688;
   padding-bottom: 5px;
 }
+
+.note-date {
+  font-size: 12px;
+  color: #666;
+  margin: 0 0 6px;
+}
+
+.novel-work h3 {
+  margin: 0;
+}
+
+.novel-work h3 a {
+  color: #292929;
+  text-decoration: none;
+}
+
+.novel-work h3 a:hover {
+  color: #009688;
+  text-decoration: underline;
+}

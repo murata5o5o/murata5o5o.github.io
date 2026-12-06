@@ -10,7 +10,8 @@
         <h1>むらたゲームズ＆獅堂平</h1>
         <p>OFFICIAL WEBSITE</p>
         <nav class="novel-nav">
-          <a href="index.html" class="active">ホーム</a>
+          <a href="index.html" class="active">トップ</a>
+          <a href="profile.html">プロフィール</a>
           <a href="news.html">ニュース</a>
           <a href="links.html">リンク</a>
           <a href="contact.html">お問い合わせ</a>
@@ -18,21 +19,69 @@
       </header>
 
       <section class="novel-section active" id="profile">
-        <h2>PROFILE</h2>
+        <h2>TOP</h2>
         <p>
-          こんにちは。プログラマ／アマ小説家の獅堂平（Shidou Taira）です。<br>
+          プログラマでありながらアマチュア作家の活動をしている獅堂平（Shidou Taira）です。<br>
           むらたゲームズ（Murata Games）という名前で、ゲームの個人開発も行っています。
           <br><br>
           主要なプログラミングはGo、PHP、Luauです。
           <br>
           小説は読むのも書くのもミステリが多いです。
           <br>
-          詳しいプロフィールは<a href="https://note.com/shidou55/n/n54c2044c0a12" target="_blank">noteの記事</a>を参照してください。
+          簡易的な<a href="profile.html">プロフィールはこちら</a>で、もっと詳しいプロフィールは<a href="https://note.com/shidou55/n/n54c2044c0a12" target="_blank">noteの記事</a>を参照してください。
           <br><br>
           このサイトでは、作品情報や活動内容、
           最新のお知らせを発信していきます。
         </p>
       </section>
+
+      <section class="novel-section" id="latest-note">
+        <h2>LATEST NOTE</h2>
+        <div id="note-list">読み込み中...</div>
+      </section>
+
+      <script>
+        (async () => {
+          const rssUrl = encodeURIComponent("https://note.com/shidou55/rss");
+          const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${rssUrl}`;
+          const container = document.getElementById("note-list");
+
+          try {
+            const res = await fetch(apiUrl);
+            const data = await res.json();
+
+            if (data.status !== "ok" || !Array.isArray(data.items)) {
+              throw new Error("取得に失敗しました");
+            }
+
+            // 最新5件を表示
+            const items = data.items.slice(0, 5);
+            container.innerHTML = items.map(item => {
+              const date = new Date(item.pubDate.replace(" ", "T"));
+              const formattedDate = isNaN(date.getTime())
+                ? item.pubDate
+                : `${date.getFullYear()}.${String(date.getMonth() + 1).padStart(2, "0")}.${String(date.getDate()).padStart(2, "0")}`;
+
+              return `
+                <article class="novel-work">
+                  <p class="note-date">${formattedDate}</p>
+                  <h3><a href="${item.link}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.title)}</a></h3>
+                </article>
+              `;
+            }).join("");
+          } catch (err) {
+            container.innerHTML = `<p>記事を読み込めませんでした。<a href="https://note.com/shidou55" target="_blank" rel="noopener noreferrer">noteページ</a>からご覧ください。</p>`;
+          }
+
+          function escapeHtml(str) {
+            return String(str)
+              .replace(/&/g, "&")
+              .replace(/</g, "<")
+              .replace(/>/g, ">")
+              .replace(/"/g, """);
+          }
+        })();
+      </script>
 
       <footer class="novel-footer">
         © 2026 獅堂平 All Rights Reserved.
