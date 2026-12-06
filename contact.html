@@ -43,6 +43,14 @@
             </iframe>
           </div>
 
+          <p class="form-fallback">
+            お問い合わせフォームが表示されない場合は、
+            <a href="https://forms.gle/So3UJLLzRJDBPYiU6" target="_blank">こちらのお問い合わせフォーム</a>でご連絡、もしくは
+            <a href="https://x.com/shidou55" target="_blank" rel="noopener noreferrer">X（@shidou55）</a>
+            のDMまたはリプライしてください。
+            <noscript>（JavaScriptが無効のためフォームを表示できません）</noscript>
+          </p>
+
         </section>
       </main>
 
@@ -64,6 +72,18 @@
       </div>
 
     </div>
+
+  <script>
+    (function () {
+      const iframe = document.querySelector(".form-embed iframe");
+      const fallback = document.querySelector(".form-fallback");
+      if (!iframe || !fallback) return;
+
+      iframe.addEventListener("error", function () {
+        fallback.classList.add("is-highlighted");
+      });
+    })();
+  </script>
 
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MQQNHD9H"></script>
   <script>

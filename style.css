@@ -235,10 +235,28 @@ body {
   background: #fff;
 }
 
-@media (max-width: 600px) {
-  .form-embed iframe {
-    min-height: 880px;
-  }
+.form-fallback {
+  margin-top: 14px;
+  padding: 12px 16px;
+  font-size: 14px;
+  color: #444;
+  background: #f5fafa;
+  border-left: 4px solid #009688;
+}
+
+.form-fallback a {
+  color: #009688;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.form-fallback a:hover {
+  text-decoration: underline;
+}
+
+.form-fallback.is-highlighted {
+  border-left-color: #d9534f;
+  background: #fdf6f6;
 }
 
 /* スマホ表示（画面幅 600px 以下）用の調整 */
@@ -278,5 +296,9 @@ body {
   .novel-section h2 {
     font-size: 20px;
     letter-spacing: 3px;
+  }
+
+  .form-embed iframe {
+    min-height: 880px;
   }
 }
